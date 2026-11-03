@@ -1,10 +1,8 @@
-import React, {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {FaAward,FaGem,FaTools,FaUsers} from 'react-icons/fa';
 import {Title} from '../components/UI'; // Removed the two homepage hero CTA buttons; the navbar "Call Now" button remains unchanged.
 import {services,projects} from '../data/content';
 import {Service,Project} from '../components/Cards';
-import Modal from '../components/Modal';
 import LogoCarousel from '../components/LogoCarousel';
 import logo1 from '../assets/logos/a1.png';
 import logo2 from '../assets/logos/a2.png';
@@ -22,12 +20,6 @@ const stats=[
 
 export default function Home(){
   // Note: modal state consolidated below
-
-    // single modal state: { open: bool, type: 'service'|null, data: object|null }
-    const [modal,setModal]=useState({open:false,type:null,data:null});
-  
-    function openService(s){ setModal({open:true,type:'service',data:s}); }
-    function closeModal(){ setModal({open:false,type:null,data:null}); }
 
   const logos=[
     {src:logo1,alt:'Architect'},
@@ -59,7 +51,7 @@ export default function Home(){
         <div className="container">
           <Title tag="What we make" title="Technical capability, made beautiful."/>
           <div className="services">
-            {services.map(s=> <Service key={s.id} x={s} onKnowMore={openService} />)}
+            {services.map(s=> <Service key={s.id} x={s} />)}
           </div>
         </div>
       </section>
@@ -77,21 +69,6 @@ export default function Home(){
         {stats.map(([n,t,I])=> <div key={t}><I/><strong>{n}</strong><small>{t}</small></div>)}
       </section>
 
-      {/* Single modal is controlled via `modal` state */}
-      <Modal open={modal.open} onClose={closeModal} title={modal.data?.name} largeImg={modal.data?.img}>
-        {modal.type === 'service' && modal.data && (
-          <>
-            <p><strong>Overview</strong></p>
-            <p>{modal.data.description}</p>
-            <p><strong>How It Works</strong></p>
-            <p>{modal.data.process}</p>
-            <p><strong>Applications</strong></p>
-            <ul>{modal.data.applications?.map((a,i)=> <li key={i}>{a}</li>)}</ul>
-            <p><strong>Why Choose Bhardwaj Marble Trading Co.</strong></p>
-            <ul>{modal.data.benefits?.map((b,i)=> <li key={i}>{b}</li>)}</ul>
-          </>
-        )}
-      </Modal>
     </>
   )
 }

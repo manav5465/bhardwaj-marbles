@@ -1,0 +1,25 @@
+.service-detail .service-breadcrumbs {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow: visible;
+  overscroll-behavior: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.service-detail .service-breadcrumbs a {
+  position: relative;
+  width: auto;
+  padding: 0;
+  font: inherit;
+}
+
+.service-detail .service-breadcrumbs a::after {
+  display: none;
+}

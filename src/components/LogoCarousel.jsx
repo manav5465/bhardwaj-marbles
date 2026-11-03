@@ -8,17 +8,22 @@ export default function LogoCarousel({ logos = [] }) {
     const track = trackRef.current;
     if (!track || !logos.length) return;
 
-    const items = Array.from(track.children);
     const setCount = logos.length;
-    if (!items.length) return;
+    const measureDistance = () => {
+      const items = Array.from(track.children);
+      if (items.length < setCount * 2) return;
 
-    const firstSet = items.slice(0, setCount);
-    const totalWidth = firstSet.reduce((sum, item) => sum + item.offsetWidth, 0);
-    const gap = firstSet.length > 1
-      ? items[setCount].offsetLeft - (firstSet[firstSet.length - 1].offsetLeft + firstSet[firstSet.length - 1].offsetWidth)
-      : 0;
+      const firstSet = items.slice(0, setCount);
+      const totalWidth = firstSet.reduce((sum, item) => sum + item.offsetWidth, 0);
+      const gap = items[setCount].offsetLeft - (firstSet[firstSet.length - 1].offsetLeft + firstSet[firstSet.length - 1].offsetWidth);
 
-    setDistance(totalWidth + gap);
+      setDistance(totalWidth + gap);
+    };
+
+    measureDistance();
+    const observer = new ResizeObserver(measureDistance);
+    observer.observe(track);
+    return () => observer.disconnect();
   }, [logos]);
 
   const cycle = logos.length ? [...logos, ...logos] : [];

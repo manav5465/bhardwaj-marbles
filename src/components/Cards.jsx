@@ -14,7 +14,7 @@ export function Material({x,i,onDiscover}){
 	)
 }
 
-export function Service({x,onKnowMore}){
+export function Service({x}){
 	return (
 		<article className="service service-card">
 			<div className="service-bg" style={{backgroundImage:`url(${x.img})`}} />
@@ -22,7 +22,7 @@ export function Service({x,onKnowMore}){
 			<div className="service-content">
 				<h3>{x.name}</h3>
 				<p>{x.preview}</p>
-				<button className="knowmore" onClick={()=>onKnowMore(x)}>Know more <FaArrowRight/></button>
+				<Link className="knowmore" to={`/services/${x.slug}`}>Know more <FaArrowRight/></Link>
 			</div>
 		</article>
 	)

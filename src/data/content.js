@@ -99,6 +99,7 @@ export const materials=[
 export const services=[
 	{
 		id:'cnc',
+		slug:'cnc-stone-carving',
 		name:'CNC',
 		preview:'Advanced precision CNC machining and stone carving.',
 		img:cnc,
@@ -109,6 +110,7 @@ export const services=[
 	},
 	{
 		id:'waterjet',
+		slug:'waterjet-cutting',
 		name:'Water Jet Cutting',
 		preview:'Versatile, cold-cutting for delicate inlay and shapes.',
 		img:waterjet,
@@ -119,6 +121,7 @@ export const services=[
 	},
 	{
 		id:'mandir',
+		slug:'mandir-carving',
 		name:'Mandir',
 		preview:'Hand-finished religious carvings and temple elements.',
 		img:mandir,
@@ -129,6 +132,7 @@ export const services=[
 	},
 	{
 		id:'tabletop',
+		slug:'table-tops',
 		name:'Table Top',
 		preview:'Bespoke table tops crafted to specification.',
 		img:tabletop,
@@ -139,6 +143,7 @@ export const services=[
 	},
 	{
 		id:'nameplate',
+		slug:'stone-nameplates',
 		name:'Nameplate',
 		preview:'Precision signage and branding solutions in stone.',
 		img:nameplate,
@@ -149,6 +154,7 @@ export const services=[
 	},
 	{
 		id:'inlay',
+		slug:'marble-inlay',
 		name:'Marble Inlay',
 		preview:'Artful inlay compositions with meticulous handwork.',
 		img:inlay,
@@ -159,6 +165,7 @@ export const services=[
 	},
 	{
 		id:'designer-wall',
+		slug:'designer-wall-panels',
 		name:'Designer Wall Panel',
 		preview:'Tailored feature walls with material-led character.',
 		img:wallpanel,
@@ -169,6 +176,7 @@ export const services=[
 	},
 	{
 		id:'lift-marble-flooring',
+		slug:'marble-flooring',
 		name:'Lift Marble Flooring',
 		preview:'Premium marble flooring solutions for luxury homes, hotels, villas, commercial spaces, and architectural projects.',
 		img:liftMarbleFlooring,
@@ -179,6 +187,7 @@ export const services=[
 	},
 	{
 		id:'consultation',
+		slug:'stone-design-consultation',
 		name:'Consultation',
 		preview:'Material direction and project support from concept to delivery.',
 		img:consultation,
